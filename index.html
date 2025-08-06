@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maintenance</title>
+<style>
+  body {
+    margin: 0; 
+    height: 100vh; 
+    background: #121212; 
+    color: #eee; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    flex-direction: column;
+    text-align: center;
+  }
+  h1 {
+    font-size: 3rem; 
+    margin-bottom: 0.5rem; 
+    color: rgb(114,135,253);
+  }
+  p {
+    font-size: 1.25rem; 
+    color: #CCC;
+  }
+</style>
+</head>
+<body>
+<script>
+  const SECRET = "9f8a3b1c7d6e4f2b5a9c0e7d3f1b2a6c8d4e5f0a7b9c3d2e1f6a8b7c0d9e4f3";
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('secret') !== SECRET) {
+    document.body.innerHTML = "";
+  } else {
+    document.body.innerHTML = `
+      <h1>Site Under Maintenance</h1>
+      <p>We'll be back soon. Thanks for your patience.</p>
+    `;
+  }
+</script>
+</body>
+</html>
